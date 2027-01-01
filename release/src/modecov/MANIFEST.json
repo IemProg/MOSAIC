@@ -1,0 +1,113 @@
+{
+ "core": {
+  "__init__.py": {
+   "source_sha256": "c1b73d928533f598b1a2c9ff68ea0db34a33f65da7733f1d5a25367847b69546",
+   "substitutions": 1,
+   "vendored_sha256": "b6f15dad82d25061e574ac8453b79fb7d21e2420918c51dc074d68cc58ad96f9"
+  },
+  "backbones/__init__.py": {
+   "source_sha256": "dfa8faa2b2f73d59c735ebf6ab454a6514d1fb1167de8230fa4fe430f63a0c79",
+   "substitutions": 0,
+   "vendored_sha256": "dfa8faa2b2f73d59c735ebf6ab454a6514d1fb1167de8230fa4fe430f63a0c79"
+  },
+  "backbones/audit.py": {
+   "source_sha256": "d78e12144d089caa00465a72abd72be56edda30f945b55284d4b28a73066e92f",
+   "substitutions": 0,
+   "vendored_sha256": "d78e12144d089caa00465a72abd72be56edda30f945b55284d4b28a73066e92f"
+  },
+  "backbones/vlm_attrs.py": {
+   "source_sha256": "42a5dfb47cb8e6247fea53071d070c8be955d3a05a03531f8975020358131541",
+   "substitutions": 0,
+   "vendored_sha256": "42a5dfb47cb8e6247fea53071d070c8be955d3a05a03531f8975020358131541"
+  },
+  "coverage.py": {
+   "source_sha256": "b6ea38d81877a5d69cf965ecc33ceea9f453a95ab19c5e7e494c8b24aff4e880",
+   "substitutions": 0,
+   "vendored_sha256": "b6ea38d81877a5d69cf965ecc33ceea9f453a95ab19c5e7e494c8b24aff4e880"
+  },
+  "embed.py": {
+   "source_sha256": "6ffd90b8db4e498d006e1cdbbedcd6131e6a89afa47127dd6ef5545df6a57e3f",
+   "substitutions": 0,
+   "vendored_sha256": "6ffd90b8db4e498d006e1cdbbedcd6131e6a89afa47127dd6ef5545df6a57e3f"
+  },
+  "io.py": {
+   "source_sha256": "db771594f4c790987b4d38497bbf8141f5d874fa822d4fc8c89b8330fb598f3c",
+   "substitutions": 0,
+   "vendored_sha256": "db771594f4c790987b4d38497bbf8141f5d874fa822d4fc8c89b8330fb598f3c"
+  },
+  "members.py": {
+   "source_sha256": "f40faea5c6e5c1800c23d854f432ac95b6b5b00b2fa50d786081cfe72ee1daff",
+   "substitutions": 0,
+   "vendored_sha256": "f40faea5c6e5c1800c23d854f432ac95b6b5b00b2fa50d786081cfe72ee1daff"
+  },
+  "metrics/__init__.py": {
+   "source_sha256": "2c87008adf2c38dcd03e68507f166d321245f5d7b9cf1f19ca66b70da31eedd9",
+   "substitutions": 0,
+   "vendored_sha256": "2c87008adf2c38dcd03e68507f166d321245f5d7b9cf1f19ca66b70da31eedd9"
+  },
+  "metrics/verifier_score.py": {
+   "source_sha256": "68b33d26d2def7cb96039f06ec71f1a66dd829c42be84e09f21fdcc09d81953e",
+   "substitutions": 0,
+   "vendored_sha256": "68b33d26d2def7cb96039f06ec71f1a66dd829c42be84e09f21fdcc09d81953e"
+  },
+  "modes.py": {
+   "source_sha256": "275f8e856ec42c0d82d56a51aee720d0555129b35f21408fa64cd6eaf675e550",
+   "substitutions": 0,
+   "vendored_sha256": "275f8e856ec42c0d82d56a51aee720d0555129b35f21408fa64cd6eaf675e550"
+  },
+  "passk.py": {
+   "source_sha256": "8f1ea52a54371e72a942f4adb8544dc457d53aab3a9814c68f041f5a952cd1bd",
+   "substitutions": 0,
+   "vendored_sha256": "8f1ea52a54371e72a942f4adb8544dc457d53aab3a9814c68f041f5a952cd1bd"
+  },
+  "paths.py": {
+   "source_sha256": "b623e12171e997e7e70dbb8ff4a61fe8feb53aa49a00b26ca16ab1e3a38d8070",
+   "substitutions": 2,
+   "vendored_sha256": "fffddafb6834178e38c64f87215e12f40f02556abcd56c87dfbf5f77147ee32c"
+  },
+  "score_vqa.py": {
+   "source_sha256": "f9e91ef40df1f019166afff475b653abb76fb88be11f24910eb91e13e1382927",
+   "substitutions": 0,
+   "vendored_sha256": "f9e91ef40df1f019166afff475b653abb76fb88be11f24910eb91e13e1382927"
+  },
+  "seeding.py": {
+   "source_sha256": "10bcc403a3a17bb1b015da13e312f1baf5945a12a871f4548c3cf11c3a54d604",
+   "substitutions": 0,
+   "vendored_sha256": "10bcc403a3a17bb1b015da13e312f1baf5945a12a871f4548c3cf11c3a54d604"
+  },
+  "tags.py": {
+   "source_sha256": "03be1f43c41b94e4bbffe93831ff51f896c8f01f5e595cd52c566734d6608d69",
+   "substitutions": 0,
+   "vendored_sha256": "03be1f43c41b94e4bbffe93831ff51f896c8f01f5e595cd52c566734d6608d69"
+  }
+ },
+ "core_code_sha": "e26976a2ed695e3f4ba195b50363fecb36c6b9216107ae4732fc9c2c550f779a",
+ "project_layout": "code/mosaic -> src/modecov/_core",
+ "protocol": {
+  "configs/modes.yaml": "d28dd168de0a98795f84f0790107243b0295f779d5af5136aed2ee0682938ef4",
+  "configs/modes_calibrated.json": "443c7ef84c77876b7f12db4c0a826b4e89fbdde2062dd6bffac06fc8ce7b8d8f",
+  "data/prompts/diversity_v3.jsonl": "b5e66b55ce14954d689716ce1ced53255a1a9225028844faacda11f099a2fdfd",
+  "data/prompts/diversity_v3_100.jsonl": "6ab478744dd2a6b11259242a7825b09befae8ffb015d1fc7bfff73dae147f5a7",
+  "data/prompts/geneval150_e2.jsonl": "c2ba60c72d18704d0efdbbae5d5c97745068d88c7eff604134feda4b3ce489b9",
+  "data/prompts/geneval200.jsonl": "2c122161b28dc488fb5ab17f067b729e7e17a0ea709e9dcc8d6364494f581871",
+  "data/prompts/ocr150.jsonl": "a53984ab529223def0b3950c2dd41d265843f40119e56749073d135f726fb4da",
+  "results/audit/PROTOCOL.md": "e8234d9d2cd4ee09d77c1a6bcf219f16ec982740a2de76d7da3c42acccf9018e"
+ },
+ "substitutions": [
+  {
+   "file": "paths.py",
+   "new": "ROOT = os.environ.get(\"MOSAIC_ROOT\") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), \"protocol\")",
+   "old_sha256": "d8ad420286cc25990652fd0064514a2a92ccfcc44c6b7f26cb24a127fd36b363"
+  },
+  {
+   "file": "paths.py",
+   "new": "DATA = os.environ.get(\"MOSAIC_DATA\") or os.path.join(ROOT, \"_data\")",
+   "old_sha256": "03abacee7142d5ba2502c042dd0e00763ca9140203a970942e6ffed6cd1914ee"
+  },
+  {
+   "file": "__init__.py",
+   "new": "Vendored evaluation core (estimators, mode protocol, audit statistics, verifier entry points).",
+   "old_sha256": "1a8c063092bb8738e4e9a212f2f33c5002cd166a9a68cd6308f9b612570ccccb"
+  }
+ ]
+}

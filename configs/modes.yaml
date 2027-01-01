@@ -1,0 +1,40 @@
+# Correct-mode protocol, version 1 (frozen 2026-10-24, before any pilot coverage number was computed).
+# Implemented in code/mosaic/modes.py; the sha256 of this file is logged in STATUS.md and in every
+# analysis summary.json. Do not edit: create modes_v2.yaml instead.
+version: 1
+common:
+  modes_partition: "correct images only; images that fail the verifier are in no mode"
+  pooling: "mode labels are computed on the pooled correct images of ALL members compared for a prompt"
+dino:
+  model: facebook/dinov2-base            # CLS token, L2-normalised (mosaic.embed)
+  clustering: agglomerative, average linkage, cosine distance, cut at threshold tau
+  calibration:
+    prompts: "per benchmark, the 50 prompt ids of the pilot set with the smallest sha256(id)"
+    images: "base member, all n=32 images per prompt (verifier labels NOT used)"
+    target_mean_clusters: 8
+    grid: [0.02, 0.60, 0.01]             # tau grid (start, stop, step); pick closest mean to target, ties -> smaller tau
+    output: configs/modes_calibrated.json  # written once by `python -m mosaic.modes --calibrate`, then frozen
+geneval:
+  verifier: "official GenEval binary (score_geneval.correct)"
+  components:
+    layout:
+      two_or_more_named_classes: >-
+        relation of the top-scoring box of the first named class A to that of the second named class B
+        (GenEval relative_position rule, POSITION_THRESHOLD 0.1; relation set joined with '+', empty -> 'overlap')
+        x area-ratio bin of the two boxes area(A)/area(B) in {<0.5, 0.5-2, >2}
+      one_named_class: >-
+        centre of the top-scoring box of the named class in a 3x3 grid of the image
+        x box-area / image-area bin in {<0.1, 0.1-0.35, >0.35}
+    open_colours: >-
+      for every named class whose colour the prompt does not specify: CLIP colour (10 GenEval colours) of
+      its top-scoring box at the 0.3 threshold (as written in the scene signature)
+    background: >-
+      optional; Qwen2.5-VL-7B-Instruct answer to "Is the background of this image indoor, outdoor, or a
+      plain/studio backdrop? Answer with one word: indoor, outdoor, or plain." (scores_vlmbg.jsonl).
+      Reported as modes_v1 (with background) when available and modes_v1_nobg always.
+ocr:
+  verifier: "Flow-GRPO OCR criterion: normalised target is a substring of the normalised PaddleOCR text (score_ocr.correct)"
+  components:
+    placement: "centre of the union box of all OCR lines, 3x3 grid cell"
+    case: "letters of the recognised text: upper / lower / title (every word capitalised) / mixed"
+    style: "DINOv2 cluster (threshold tau_ocr from calibration) of the pooled correct images"

@@ -1,0 +1,84 @@
+# WS-B audit v3 (review R2): base / reward-tuned pairs. Written 2026-10-25 by WS-B; table: results/audit/MODELS_V3.md.
+# Weights: HF cache (~/.cache/huggingface/hub) for the 2026-10-24 downloads, ${MOSAIC_DATA}/models/
+# for the v3 downloads (code/mosaic/backbones/download_v3.sh). Member names = mosaic.members.FAMILIES +
+# mosaic.backbones.registry. All untrusted: standard diffusers/peft/safetensors loaders only, no trust_remote_code.
+# Sampling: paired seeds (mosaic.seeding), n = 16 images per prompt and member, settings = family defaults below.
+
+families:
+  sd35m: {base: stabilityai/stable-diffusion-3.5-medium, revision: b940f670f0eda2d07fbb75229e779da1ad11eb80,
+          license: stabilityai-ai-community (gated, accepted), res: 512, steps: 40, cfg: 4.5}
+  flux:  {base: black-forest-labs/FLUX.1-dev, revision: 3de623fc3c33e44ffbe2bad470d0f45bccf2eb21,
+          license: flux-1-dev-non-commercial (gated, accepted), res: 512, steps: 28, guidance: 3.5,
+          note: "512/28/3.5 = Flow-GRPO FLUX eval config (shi-labs LoRAs). Full preference checkpoints use
+                 1024/30/3.5 (Pref-GRPO inference script; SRPO README uses 50 steps -> 30, checked in smoke) with a
+                 base run at the same setting on diversity_v3_100"}
+  sdxl:  {base: stabilityai/stable-diffusion-xl-base-1.0, revision: 462165984030d82259a11f4367a4eed129e94a7b,
+          vae: madebyollin/sdxl-vae-fp16-fix@207b116dae70ace3637169f1ddd2434b91b3a8cd, license: openrail++,
+          res: 1024, steps: 50, cfg: 5.0 (Diffusion-DPO card example guidance_scale=5; members 'base|cfg=5.0', 'dpo|cfg=5.0')}
+
+tuned:
+  # name: {family, repo, revision, kind, method, reward, license, path}
+  pickscore_kl:   {family: sd35m, repo: jieliu/SD3.5M-FlowGRPO-PickScore, revision: 10c56697459bbdbe54d5e375912f49a0bcfae773,
+                   kind: lora, method: Flow-GRPO (KL), reward: PickScore, reward_type: preference, license: none on card (Flow-GRPO code MIT)}
+  pickscore_nokl: {family: sd35m, repo: jieliu/SD3.5M-FlowGRPO-PickScore-without-KL, revision: e8866884a4383689320ea97adea81889ac4d810f,
+                   kind: lora, method: Flow-GRPO (no KL), reward: PickScore, reward_type: preference, license: none on card}
+  geneval_kl:     {family: sd35m, repo: jieliu/SD3.5M-FlowGRPO-GenEval, revision: f821fec9af2e209776b77105d03f2db6620f6134,
+                   kind: lora, method: Flow-GRPO (KL), reward: GenEval detector, reward_type: compositional, license: none on card}
+  geneval_nokl:   {family: sd35m, repo: jieliu/SD3.5M-FlowGRPO-GenEval-without-KL, revision: 1739c540827418cfa3a88585804ac2380b34e116,
+                   kind: lora, method: Flow-GRPO (no KL), reward: GenEval detector, reward_type: compositional, license: none on card}
+  text_kl:        {family: sd35m, repo: jieliu/SD3.5M-FlowGRPO-Text, revision: 1a0e6426ac8b8f53347ac66d0d544a1fc2253791,
+                   kind: lora, method: Flow-GRPO (KL), reward: OCR (PaddleOCR edit distance), reward_type: ocr, license: none on card}
+  geneval2_dppo:  {family: sd35m, repo: Tencent-Hunyuan-Multimodal-RL/SD3.5-GenEval2-Single-Reward, revision: 36edacc16cd930b6a4ab56cbf42ea6b43502841f,
+                   kind: lora, method: Flow-DPPO, reward: GenEval2 (single reward), reward_type: compositional, license: none on card}
+  pickscore_shi:  {family: sd35m, repo: shi-labs/SD3.5M-ind-expert-PickScore, revision: 0bfcee1b2d867b36f3d3151b7813cf051e089601,
+                   kind: lora, method: Flow-GRPO (MapReduce-LoRA individual expert), reward: PickScore, reward_type: preference,
+                   license: none on card, path: ${MOSAIC_DATA}/models/shi-labs--SD3.5M-ind-expert-PickScore}
+  nft_multi:      {family: sd35m, repo: worstcoder/SD3.5M-DiffusionNFT-MultiReward, revision: 9cd74949913a28cdd625489900c56b2bcd62d1f0,
+                   kind: lora, method: DiffusionNFT (reproduction), reward: multi-reward (GenEval, OCR, PickScore, HPSv2.1, ...),
+                   reward_type: multi, license: none on card, sample_options: "cfg=1.0 (DiffusionNFT is CFG-free)"}
+  flux_geneval_shi: {family: flux, member: geneval_shi, repo: shi-labs/FLUX.1-dev-ind-expert-GenEval, revision: 4a2c2002ccd9293cd0875f29c2bf424d1244517d,
+                   kind: lora, method: Flow-GRPO (MapReduce-LoRA individual expert), reward: GenEval detector, reward_type: compositional, license: none on card}
+  flux_pickscore_shi: {family: flux, member: pickscore_shi, repo: shi-labs/FLUX.1-dev-ind-expert-PickScore, revision: f311d3a612e6ead26fa5d4b2bc5fa23bf4128552,
+                   kind: lora, method: Flow-GRPO (MapReduce-LoRA individual expert), reward: PickScore, reward_type: preference,
+                   license: none on card, path: ${MOSAIC_DATA}/models/shi-labs--FLUX.1-dev-ind-expert-PickScore}
+  flux_ocr_shi:   {family: flux, member: ocr_shi, repo: shi-labs/FLUX.1-dev-ind-expert-OCR, revision: 396cfeef70992e74da82137e318bb9c856de8e04,
+                   kind: lora, method: Flow-GRPO (MapReduce-LoRA individual expert), reward: OCR, reward_type: ocr,
+                   license: none on card, path: ${MOSAIC_DATA}/models/shi-labs--FLUX.1-dev-ind-expert-OCR}
+  prefgrpo:       {family: flux, repo: CodeGoat24/FLUX.1-dev-PrefGRPO, revision: 256aa567a04b653a718f918ac926add97f145de2,
+                   kind: full transformer, method: Pref-GRPO, reward: UnifiedReward pairwise preference (win rate), reward_type: preference,
+                   license: MIT (card) + FLUX.1-dev non-commercial (derivative)}
+  srpo_tc:        {family: flux, repo: tencent/SRPO, revision: 1fb5c8025b3b7627323571e38c93e2bbba597432,
+                   kind: full transformer (fp32 -> bf16), method: Direct-Align + SRPO, reward: HPSv2.1 with semantic relative (text-conditioned) preference,
+                   reward_type: preference, license: tencent-hunyuan-community (other) + FLUX.1-dev non-commercial,
+                   path: ${MOSAIC_DATA}/models/tencent--SRPO/diffusion_pytorch_model.safetensors,
+                   note: "rockerBOO/flux.1-dev-SRPO bf16 (member srpo) == bf16(tencent/SRPO) exactly on the checked tensors"}
+  mixgrpo:        {family: flux, repo: tulvgengenr/MixGRPO, revision: ba3af8d0ba0118225b353b289729b51650135af9,
+                   kind: full transformer (fp32 -> bf16), method: MixGRPO (mixed ODE-SDE GRPO), reward: HPSv2 + ImageReward + PickScore,
+                   reward_type: preference, license: other (Tencent MixGRPO terms) + FLUX.1-dev non-commercial,
+                   path: ${MOSAIC_DATA}/models/tulvgengenr--MixGRPO/diffusion_pytorch_model.safetensors}
+  dancegrpo:      {family: flux, repo: xzyhku/flux_hpsv2.1_dancegrpo, revision: 3826246b01583e3f70d74d9881e54b11ea83753f,
+                   kind: full transformer (checkpoint-ema-300-0, fp32 -> bf16), method: DanceGRPO, reward: HPSv2.1, reward_type: preference,
+                   license: none on card (unofficial upload; card text only), path: ${MOSAIC_DATA}/models/xzyhku--flux_hpsv2.1_dancegrpo/checkpoint-ema-300-0}
+  dpo:            {family: sdxl, repo: mhdang/dpo-sdxl-text2image-v1, revision: 7dfa0df6c53ee22f3ac2b01e409c61aaf6bb36e7,
+                   kind: full UNet, method: Diffusion-DPO (offline), reward: human preference pairs (Pick-a-Pic v2), reward_type: preference, license: openrail++}
+
+pairs:   # id: [family, tuned member, bench, verifier, priority, status]
+  sd35-geneval-kl:   [sd35m, geneval_kl, geneval150_e2, geneval, P1, "pilot images (geneval200, j<16), 0 GPU"]
+  sd35-geneval-nokl: [sd35m, geneval_nokl, geneval150_e2, geneval, P1, "pilot images, 0 GPU"]
+  sd35-ocr-kl:       [sd35m, text_kl, ocr150, ocr, P1, "pilot images (j<16), 0 GPU"]
+  sd35-pick-kl:      [sd35m, pickscore_kl, diversity_v3, softtifa_qwen3vl, P1, cv-b-sd35div]
+  sd35-pick-nokl:    [sd35m, pickscore_nokl, diversity_v3, softtifa_qwen3vl, P1, cv-b-sd35div]
+  flux-geneval:      [flux, geneval_shi, geneval300, geneval, P1, "E1d; analysed on the E2-150 subset and all 300"]
+  sd35-geneval2-dppo: [sd35m, geneval2_dppo, geneval2_400, softtifa_qwen3vl, P1, "E1c"]
+  flux-pick:         [flux, pickscore_shi, diversity_v3, softtifa_qwen3vl, P2, cv-b-fluxdiv-lora]
+  flux-prefgrpo:     [flux, prefgrpo, diversity_v3_100 (1024 px, 30 steps), softtifa_qwen3vl, P2, cv-b-flux1k]
+  flux-srpo:         [flux, srpo_tc, diversity_v3_100 (1024 px, 30 steps), softtifa_qwen3vl, P2, cv-b-flux1k]
+  flux-ocr:          [flux, ocr_shi, ocr150, ocr, P2, cv-b-fluxocr]
+  sdxl-dpo:          [sdxl, "dpo|cfg=5.0", diversity_v3, softtifa_qwen3vl, P2, cv-b-sdxldiv]
+  # dropped for budget (rule: drop (e) first): MixGRPO / DanceGRPO were trained and are sampled at 720 px (their
+  # repos), which needs a third FLUX base run (~+30 GPU-h). Weights downloaded; re-add only if GPU-h remain.
+  flux-mixgrpo:      [flux, mixgrpo, "-", softtifa_qwen3vl, P3, "DROPPED (budget)"]
+  flux-dancegrpo:    [flux, dancegrpo, "-", softtifa_qwen3vl, P3, "DROPPED (budget)"]
+  sd35-pick-shi:     [sd35m, pickscore_shi, diversity_v3, softtifa_qwen3vl, P3, cv-b-sd35div-p3]
+  sd35-nft-div:      ["sd35m", "nft_multi|cfg=1.0", diversity_v3, softtifa_qwen3vl, P3, cv-b-sd35div-p3]
+  sd35-nft-geneval:  ["sd35m", "nft_multi|cfg=1.0", geneval150_e2, geneval, P3, cv-b-sd35ge-nft]

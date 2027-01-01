@@ -1,0 +1,25 @@
+# Core CPU dependencies (auditing, variety debt, MOSAIC grid calibration, unit tests)
+numpy>=1.24
+scipy>=1.10
+pyyaml>=6.0
+pandas>=2.0
+matplotlib>=3.8
+scikit-learn>=1.4
+tqdm>=4.66
+
+# Optional: GPU sampling, embeddings, and VLM judges (see code/ENV.md for exact locked versions)
+# torch>=2.4
+# torchvision>=0.19
+# diffusers>=0.33
+# transformers>=4.46
+# peft>=0.14
+# accelerate>=1.0
+# safetensors>=0.4
+# sentencepiece>=0.2
+# protobuf>=4.25
+# open_clip_torch>=2.26
+# timm>=1.0
+# pillow>=10.0
+
+# Optional: development & testing
+# pytest>=7.4

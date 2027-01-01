@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mosaic-t2i"
+version = "0.1.0"
+description = "MOSAIC: Auditing variety debt and calibrating inference-time sampling grids for reward-tuned text-to-image models"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Imad Eddine Marouf" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "diffusers>=0.33",
+    "transformers>=4.46",
+    "peft>=0.14",
+    "accelerate>=1.0",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+    "protobuf>=4.25",
+    "open_clip_torch>=2.26",
+    "timm>=1.0",
+    "pillow>=10.0",
+    "tqdm>=4.66",
+]
+analysis = [
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+]
+dev = [
+    "pytest>=7.4",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+]
+
+[project.urls]
+Homepage = "https://iemprog.github.io/MOSAIC/"
+Repository = "https://github.com/IemProg/MOSAIC"
+
+[project.scripts]
+mosaic = "mosaic.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "code" }
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["mosaic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tests"]

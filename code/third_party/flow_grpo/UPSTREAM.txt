@@ -1,0 +1,1 @@
+upstream github.com/yifan123/flow_grpo @ 879042cf5707f8b90daa98d147d7deac2317c5da (copied 2026-10-24); local patches listed in PATCHES.md

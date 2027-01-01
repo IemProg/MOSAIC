@@ -1,0 +1,174 @@
+{
+ "rows": [
+  {
+   "file": "images/base__geneval_0104__003.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 1.430511474609375e-06,
+   "dino_cos": 0.9999985694885254
+  },
+  {
+   "file": "images/base__geneval_0098__013.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 2.3365020751953125e-05,
+   "dino_cos": 0.9999984502792358
+  },
+  {
+   "file": "images/base__geneval_0218__003.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 1.4424324035644531e-05,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/base__geneval_0174__015.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 3.5762786865234375e-07,
+   "dino_cos": 0.9999992847442627
+  },
+  {
+   "file": "images/base__geneval_0158__012.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 1.1920928955078125e-07,
+   "dino_cos": 0.999998927116394
+  },
+  {
+   "file": "images/base__geneval_0442__006.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 2.1799118258059025e-05,
+   "dino_cos": 0.999998927116394
+  },
+  {
+   "file": "images/base__geneval_0512__005.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 0.00931372120976448,
+   "dino_cos": 0.9999984502792358
+  },
+  {
+   "file": "images/base__geneval_0381__000.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 1.7881393432617188e-07,
+   "dino_cos": 0.9999994039535522
+  },
+  {
+   "file": "images/base__geneval_0356__015.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 1.838523894548416e-05,
+   "dino_cos": 0.9999992251396179
+  },
+  {
+   "file": "images/base__geneval_0530__008.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 1.2934739061165601e-05,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0256__014.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 4.76837158203125e-07,
+   "dino_cos": 0.9999985694885254
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0283__010.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 2.980232238769531e-07,
+   "dino_cos": 0.9999988079071045
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0080__012.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 5.960464477539063e-08,
+   "dino_cos": 0.9999992847442627
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0045__011.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 1.1920928955078125e-07,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0191__015.jpg",
+   "correct_expected": true,
+   "correct_got": true,
+   "max_atom_diff": 1.1920928955078125e-07,
+   "dino_cos": 0.9999993443489075
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0273__009.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 0.062005817890167236,
+   "dino_cos": 0.9999982118606567
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0293__015.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 0.009632349014282227,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0106__001.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 0.00028067175298929214,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0491__008.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 1.4082295820116997e-05,
+   "dino_cos": 0.9999991655349731
+  },
+  {
+   "file": "images/geneval_nokl__geneval_0333__014.jpg",
+   "correct_expected": false,
+   "correct_got": false,
+   "max_atom_diff": 0.010800041258335114,
+   "dino_cos": 0.999998927116394
+  }
+ ],
+ "base": {
+  "accuracy": 0.5,
+  "provenance": {
+   "prompts": "geneval150_e2",
+   "prompts_sha256": "c2ba60c72d18704d0efdbbae5d5c97745068d88c7eff604134feda4b3ce489b9",
+   "verifier": "softtifa_qwen3vl (atoms from GenEval metadata; mosaic.metrics.verifier_score)",
+   "modes": "dino",
+   "workdir": "/tmp/pytest-of-user/pytest-0/test_wrapper_reproduces_stored0/base",
+   "package_version": "0.1.0",
+   "package_code_sha": "769eb988b4136e5c6109de73fbe44921ea25f4d2ca4b588487391c35880e4381",
+   "core_code_sha": "19deadaca4c0949cd80ff85982670883d8e906567459f874301eb43e38ec318f",
+   "modes_yaml_sha256": "38979f68c9617d83013026b9d744fbbc5f704466e031bc77e750e76fc8f3a42f",
+   "audit_protocol_sha256": "b74a44dc2941d91b61009d4f610b110bf5d864741985a3d28b646ec6682f0478"
+  }
+ },
+ "geneval_nokl": {
+  "accuracy": 0.5,
+  "provenance": {
+   "prompts": "geneval150_e2",
+   "prompts_sha256": "c2ba60c72d18704d0efdbbae5d5c97745068d88c7eff604134feda4b3ce489b9",
+   "verifier": "softtifa_qwen3vl (atoms from GenEval metadata; mosaic.metrics.verifier_score)",
+   "modes": "dino",
+   "workdir": "/tmp/pytest-of-user/pytest-0/test_wrapper_reproduces_stored0/geneval_nokl",
+   "package_version": "0.1.0",
+   "package_code_sha": "769eb988b4136e5c6109de73fbe44921ea25f4d2ca4b588487391c35880e4381",
+   "core_code_sha": "19deadaca4c0949cd80ff85982670883d8e906567459f874301eb43e38ec318f",
+   "modes_yaml_sha256": "38979f68c9617d83013026b9d744fbbc5f704466e031bc77e750e76fc8f3a42f",
+   "audit_protocol_sha256": "b74a44dc2941d91b61009d4f610b110bf5d864741985a3d28b646ec6682f0478"
+  }
+ }
+}

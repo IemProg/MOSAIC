@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modecov"
+version = "0.1.0"
+description = "Correct-mode coverage@k: a benchmark for diversity collapse of reward-tuned text-to-image models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT (code); prompt sets and protocol files: see LICENSES.md"}
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+# verifier (Qwen3-VL-8B Soft-TIFA, BLIP-2 VQAScore) and DINOv2 featurizer; versions used for the paper in ENV.md
+gpu = ["torch>=2.4", "transformers>=4.57", "pillow>=10", "accelerate>=1.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+modecov = "modecov.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+modecov = ["MANIFEST.json", "protocol/SHA256SUMS", "protocol/configs/*", "protocol/results/audit/*", "protocol/data/prompts/*.jsonl"]
+
+[tool.pytest.ini_options]
+markers = ["gpu: needs a GPU and the Qwen3-VL / DINOv2 weights (run via tools/gpu_verifier_test.sh)"]
+testpaths = ["tests"]

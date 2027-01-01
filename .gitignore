@@ -1,0 +1,59 @@
+# Locked experiment results & SLURM / dispatcher logs
+results/
+logs/
+
+# Keep LaTeX paper sources, CVPR review builds, and talk slides local-only
+# (Camera-ready PDF for the project page is served from docs/assets/MOSAIC.pdf)
+MOSAIC/
+
+# LaTeX build artifacts (keep supp.aux locally for cross-references, do not commit)
+*.aux
+*.log
+*.bbl
+*.blg
+*.brf
+*.out
+*.nav
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.vrb
+*.lof
+*.lot
+*.run.xml
+*.bcf
+
+# Python caches, build outputs, and packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Model weights and checkpoints
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Editor, backup, and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bak
+.*.bak
+*.bak[0-9]
+*.swp
+*.swo
+*~

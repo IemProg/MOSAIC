@@ -1,0 +1,873 @@
+{
+ "created": "2026-11-05 02:13",
+ "provenance": {
+  "package_version": "0.1.0",
+  "package_code_sha": "1510b42fd7e0c26fb0b50ac2ced032caa2499fcda6feeb3651eb842baf0a72c4",
+  "core_code_sha": "19deadaca4c0949cd80ff85982670883d8e906567459f874301eb43e38ec318f",
+  "modes_yaml_sha256": "38979f68c9617d83013026b9d744fbbc5f704466e031bc77e750e76fc8f3a42f",
+  "audit_protocol_sha256": "b74a44dc2941d91b61009d4f610b110bf5d864741985a3d28b646ec6682f0478"
+ },
+ "primary_definition": "paper main definition (benchmark verifier, protocol main modes)",
+ "n_primary": 12,
+ "n_collapse": 6,
+ "n_pass_loss": 1,
+ "n_debt_estimable": 11,
+ "alternative": {
+  "definition": "held-out Soft-TIFA verifier, DINOv2 modes (GenEval pairs)",
+  "n": 2,
+  "n_collapse": 2,
+  "n_pass_loss": 0
+ },
+ "audit_code_sha": [
+  "001d04132dd8"
+ ],
+ "sources": {
+  "flux-geneval-300": {
+   "summary_sha256": "b9167fa0951bf616663cfb041e772341c1d5675a61f3faa73d17c16f2e60cf7d",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:56",
+   "command": "python -m mosaic.backbones.audit --pair flux-geneval --pair flux-geneval-300 --pair sdxl-dpo"
+  },
+  "flux-geneval": {
+   "summary_sha256": "a18abc579a42aa9b1a9d8dd59c1d95e2ae3db27a1af3681e75040af1832d4c8f",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:56",
+   "command": "python -m mosaic.backbones.audit --pair flux-geneval --pair flux-geneval-300 --pair sdxl-dpo"
+  },
+  "flux-ocr": {
+   "summary_sha256": "d032a333822453d2fc2f8db689507d175f5a31fb2bb0e49bea58a7cd26a06f86",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 10:02",
+   "command": "python -m mosaic.backbones.audit --pair sd35-pick-nokl --pair sd35-geneval2-dppo --pair flux-pick --pair flux-ocr"
+  },
+  "flux-pick": {
+   "summary_sha256": "7ff006ebd86cad695262d0e5c7f0479091de9595e2f4f395589df668a24679ae",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 10:01",
+   "command": "python -m mosaic.backbones.audit --pair sd35-pick-nokl --pair sd35-geneval2-dppo --pair flux-pick --pair flux-ocr"
+  },
+  "flux-prefgrpo": {
+   "summary_sha256": "10f4c8336cf65449b8781155c5570475d979338336ca92cde365384e08b7dac7",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:56",
+   "command": "python -m mosaic.backbones.audit --pair flux-prefgrpo --pair sd35-nft-div --pair sd35-nft-geneval"
+  },
+  "flux-srpo": {
+   "summary_sha256": "5b35290ef61877feedb91797371cadd9d63900f95a2ab900e106e0818285ac0f",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 17:48",
+   "command": "python -m mosaic.backbones.audit --pair flux-srpo --table"
+  },
+  "sd35-geneval-kl": {
+   "summary_sha256": "4eec132d572b1c9c3b191e9911a437be19787cfdd1283e250de3a5bb8c35c93d",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:56",
+   "command": "python -m mosaic.backbones.audit --pair sd35-geneval-kl --pair sd35-geneval-nokl --pair sd35-ocr-kl --pair sd35-pick-kl"
+  },
+  "sd35-geneval-nokl": {
+   "summary_sha256": "a0e3ff555121d0c409927b2021df9f933c25fe03e5d479265080e261eb1a1cba",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:57",
+   "command": "python -m mosaic.backbones.audit --pair sd35-geneval-kl --pair sd35-geneval-nokl --pair sd35-ocr-kl --pair sd35-pick-kl"
+  },
+  "sd35-geneval2-dppo": {
+   "summary_sha256": "9d4b83212e2592b65c46253ac26db6d2bb7733ee906782a9e9bc8e1d5a4ee21c",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:57",
+   "command": "python -m mosaic.backbones.audit --pair sd35-pick-nokl --pair sd35-geneval2-dppo --pair flux-pick --pair flux-ocr"
+  },
+  "sd35-nft-div": {
+   "summary_sha256": "801a45463c1a734bed6b840035d60a8534ab28228bf41fb4858ba301133db226",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:57",
+   "command": "python -m mosaic.backbones.audit --pair flux-prefgrpo --pair sd35-nft-div --pair sd35-nft-geneval"
+  },
+  "sd35-nft-geneval": {
+   "summary_sha256": "ad13b363fd35e1b3c88ab884ff26cf0db133dfdc6ba4bc2f1aaa4dd37b73c194",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 10:00",
+   "command": "python -m mosaic.backbones.audit --pair flux-prefgrpo --pair sd35-nft-div --pair sd35-nft-geneval"
+  },
+  "sd35-ocr-kl": {
+   "summary_sha256": "113378892a16dbd8a5bcbedde8b052f33e700043fddeb107b105e9fdd25921f9",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:59",
+   "command": "python -m mosaic.backbones.audit --pair sd35-geneval-kl --pair sd35-geneval-nokl --pair sd35-ocr-kl --pair sd35-pick-kl"
+  },
+  "sd35-pick-kl": {
+   "summary_sha256": "f807488a44078ba62d375b30b195a22e700bc9cb480f8d34c0f65c05fee590cb",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 10:00",
+   "command": "python -m mosaic.backbones.audit --pair sd35-geneval-kl --pair sd35-geneval-nokl --pair sd35-ocr-kl --pair sd35-pick-kl"
+  },
+  "sd35-pick-nokl": {
+   "summary_sha256": "61b4b7c784e431dbbeac84b10bcd8d1c030b122db8fad691b967b89c5c5c7eac",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:56",
+   "command": "python -m mosaic.backbones.audit --pair sd35-pick-nokl --pair sd35-geneval2-dppo --pair flux-pick --pair flux-ocr"
+  },
+  "sdxl-dpo": {
+   "summary_sha256": "2f2c8969bf161c6f8a22279f46ab4e31d76fde8573ae71830a1985b3a349dfd8",
+   "code_sha": "001d04132dd8bd3df96987c045d69b9eb217cdfb7bcfd89fb511e5d04a669709",
+   "created": "2026-11-01 09:57",
+   "command": "python -m mosaic.backbones.audit --pair flux-geneval --pair flux-geneval-300 --pair sdxl-dpo"
+  }
+ },
+ "debt_source": "debt.json",
+ "rows": [
+  {
+   "pair": "flux-geneval",
+   "backbone": "FLUX.1-dev",
+   "method": "Flow-GRPO",
+   "reward": "GenEval",
+   "rtype": "compositional",
+   "P": 150,
+   "n": 16,
+   "repo": "shi-labs/FLUX.1-dev-ind-expert-GenEval@4a2c2002ccd9",
+   "secondary": false,
+   "verifier": "GenEval detector",
+   "modes": "layout x colour",
+   "trained_on_verifier": true,
+   "acc_S": 0.8891666666666667,
+   "acc_C": 0.5991666666666666,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.6223791747662307,
+    "debt_ci": [
+     0.3679178685638144,
+     0.8696591368350772
+    ],
+    "debt_pct": 13.863512824475587,
+    "P": 93,
+    "base_seeds": 16,
+    "ideal": 4.489332412687211,
+    "tuned": 3.8669532379209794
+   },
+   "pass4_S": 0.9636849816849823,
+   "pass4_C": 0.7603260073260076,
+   "pass16_diff": 0.14,
+   "pass16_ci": [
+    0.08666666666666667,
+    0.20000000000000007
+   ],
+   "cov8_S": 3.6147106967106954,
+   "cov8_C": 2.850491582491582,
+   "cov16_S": 5.54,
+   "cov16_C": 4.6,
+   "cov16_diff": 0.9400000000000004,
+   "cov16_ci": [
+    0.3931666666666669,
+    1.5533333333333332
+   ],
+   "k16": 16,
+   "cov16_se": 0.2943197869349356
+  },
+  {
+   "pair": "sd35-geneval-kl",
+   "backbone": "SD3.5-M",
+   "method": "Flow-GRPO (KL)",
+   "reward": "GenEval",
+   "rtype": "compositional",
+   "P": 150,
+   "n": 16,
+   "repo": "jieliu/SD3.5M-FlowGRPO-GenEval@f821fec9af2e",
+   "secondary": false,
+   "verifier": "GenEval detector",
+   "modes": "layout x colour",
+   "trained_on_verifier": true,
+   "acc_S": 0.9216666666666666,
+   "acc_C": 0.6316666666666667,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": 4,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": true,
+   "debt8": {
+    "debt": 0.9986650401945131,
+    "debt_ci": [
+     0.7278201093298203,
+     1.2314401133662172
+    ],
+    "debt_pct": 19.90479978435684,
+    "P": 124,
+    "base_seeds": 64,
+    "ideal": 5.017207161155989,
+    "tuned": 4.0185421209614764
+   },
+   "pass4_S": 0.9699230769230771,
+   "pass4_C": 0.8096007326007326,
+   "pass16_diff": 0.09333333333333338,
+   "pass16_ci": [
+    0.046666666666666745,
+    0.14
+   ],
+   "cov8_S": 3.8944200984200963,
+   "cov8_C": 3.253134421134421,
+   "cov16_S": 5.806666666666667,
+   "cov16_C": 5.44,
+   "cov16_diff": 0.36666666666666625,
+   "cov16_ci": [
+    -0.20683333333333365,
+    0.940166666666666
+   ],
+   "k16": 16,
+   "cov16_se": 0.3000961085810621
+  },
+  {
+   "pair": "sd35-geneval-nokl",
+   "backbone": "SD3.5-M",
+   "method": "Flow-GRPO (no KL)",
+   "reward": "GenEval",
+   "rtype": "compositional",
+   "P": 150,
+   "n": 16,
+   "repo": "jieliu/SD3.5M-FlowGRPO-GenEval-without-KL@1739c5408274",
+   "secondary": false,
+   "verifier": "GenEval detector",
+   "modes": "layout x colour",
+   "trained_on_verifier": true,
+   "acc_S": 0.9516666666666667,
+   "acc_C": 0.6316666666666667,
+   "pass_loss_k": null,
+   "collapse_k": 9,
+   "alt_heldout_collapse_k": 2,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": true,
+   "debt8": {
+    "debt": 1.9538183643880969,
+    "debt_ci": [
+     1.6482822668691952,
+     2.240661093826755
+    ],
+    "debt_pct": 39.389519489762954,
+    "P": 124,
+    "base_seeds": 64,
+    "ideal": 4.960249299044839,
+    "tuned": 3.006430934656741
+   },
+   "pass4_S": 0.9904102564102567,
+   "pass4_C": 0.8096007326007326,
+   "pass16_diff": 0.10666666666666669,
+   "pass16_ci": [
+    0.06000000000000005,
+    0.15333333333333332
+   ],
+   "cov8_S": 2.928056980056979,
+   "cov8_C": 3.253134421134421,
+   "cov16_S": 3.98,
+   "cov16_C": 5.44,
+   "cov16_diff": -1.4600000000000004,
+   "cov16_ci": [
+    -2.0666666666666664,
+    -0.8198333333333333
+   ],
+   "k16": 16,
+   "cov16_se": 0.32144597666780017
+  },
+  {
+   "pair": "sd35-geneval2-dppo",
+   "backbone": "SD3.5-M",
+   "method": "Flow-DPPO",
+   "reward": "GenEval2",
+   "rtype": "compositional",
+   "P": 400,
+   "n": 16,
+   "repo": "Tencent-Hunyuan-Multimodal-RL/SD3.5-GenEval2-Single-Reward@36edacc16cd9",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.681875,
+   "acc_C": 0.1128125,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 1.6599820642587946,
+    "debt_ci": [
+     1.232968922299972,
+     2.050418882559983
+    ],
+    "debt_pct": 35.27376364053796,
+    "P": 39,
+    "base_seeds": 16,
+    "ideal": 4.705996448734719,
+    "tuned": 3.046014384475923
+   },
+   "pass4_S": 0.8284285714285703,
+   "pass4_C": 0.21959203296703333,
+   "pass16_diff": 0.5225,
+   "pass16_ci": [
+    0.47000000000000003,
+    0.5725
+   ],
+   "cov8_S": 2.268716006216002,
+   "cov8_C": 0.6814001554001555,
+   "cov16_S": 3.035,
+   "cov16_C": 1.1375,
+   "cov16_diff": 1.8975000000000002,
+   "cov16_ci": [
+    1.6400000000000001,
+    2.1525
+   ],
+   "k16": 16,
+   "cov16_se": 0.13208496955722454
+  },
+  {
+   "pair": "flux-ocr",
+   "backbone": "FLUX.1-dev",
+   "method": "Flow-GRPO",
+   "reward": "OCR",
+   "rtype": "ocr",
+   "P": 150,
+   "n": 16,
+   "repo": "shi-labs/FLUX.1-dev-ind-expert-OCR@396cfeef7099",
+   "secondary": false,
+   "verifier": "OCR criterion",
+   "modes": "OCR place+case+DINO",
+   "trained_on_verifier": true,
+   "acc_S": 0.7854166666666667,
+   "acc_C": 0.29125,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": -0.42067000787783576,
+    "debt_ci": [
+     -0.8087767162239681,
+     -0.01819292545617836
+    ],
+    "debt_pct": -9.292423301292645,
+    "P": 43,
+    "base_seeds": 16,
+    "ideal": 4.527021577023051,
+    "tuned": 4.947691584900888
+   },
+   "pass4_S": 0.9213260073260073,
+   "pass4_C": 0.5667545787545791,
+   "pass16_diff": 0.21333333333333337,
+   "pass16_ci": [
+    0.15333333333333332,
+    0.2866666666666666
+   ],
+   "cov8_S": 4.055075369075369,
+   "cov8_C": 1.7182522662522668,
+   "cov16_S": 6.726666666666667,
+   "cov16_C": 2.92,
+   "cov16_diff": 3.8066666666666666,
+   "cov16_ci": [
+    3.253333333333333,
+    4.446666666666666
+   ],
+   "k16": 16,
+   "cov16_se": 0.29929727387170757
+  },
+  {
+   "pair": "sd35-ocr-kl",
+   "backbone": "SD3.5-M",
+   "method": "Flow-GRPO (KL)",
+   "reward": "OCR",
+   "rtype": "ocr",
+   "P": 150,
+   "n": 16,
+   "repo": "jieliu/SD3.5M-FlowGRPO-Text@1a0e6426ac8b",
+   "secondary": false,
+   "verifier": "OCR criterion",
+   "modes": "OCR place+case+DINO",
+   "trained_on_verifier": true,
+   "acc_S": 0.4354166666666667,
+   "acc_C": 0.10125,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": null,
+   "pass4_S": 0.7378168498168501,
+   "pass4_C": 0.29971062271062365,
+   "pass16_diff": 0.26,
+   "pass16_ci": [
+    0.1931666666666666,
+    0.33333333333333337
+   ],
+   "cov8_S": 2.070053354053355,
+   "cov8_C": 0.7143527583527584,
+   "cov16_S": 3.1933333333333334,
+   "cov16_C": 1.28,
+   "cov16_diff": 1.9133333333333333,
+   "cov16_ci": [
+    1.56,
+    2.287
+   ],
+   "k16": 16,
+   "cov16_se": 0.18976422041111207
+  },
+  {
+   "pair": "flux-pick",
+   "backbone": "FLUX.1-dev",
+   "method": "Flow-GRPO",
+   "reward": "PickScore",
+   "rtype": "preference",
+   "P": 150,
+   "n": 16,
+   "repo": "shi-labs/FLUX.1-dev-ind-expert-PickScore@f311d3a612e6",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.85,
+   "acc_C": 0.7979166666666667,
+   "pass_loss_k": null,
+   "collapse_k": 6,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.6515899759224189,
+    "debt_ci": [
+     0.38025678760537457,
+     0.9421489756938951
+    ],
+    "debt_pct": 17.26504264639705,
+    "P": 121,
+    "base_seeds": 16,
+    "ideal": 3.774042087630729,
+    "tuned": 3.1224521117083097
+   },
+   "pass4_S": 0.9169816849816848,
+   "pass4_C": 0.9076263736263739,
+   "pass16_diff": 0.0,
+   "pass16_ci": [
+    -0.026666666666666616,
+    0.026666666666666616
+   ],
+   "cov8_S": 2.851799015799015,
+   "cov8_C": 3.2505221445221433,
+   "cov16_S": 3.7866666666666666,
+   "cov16_C": 4.72,
+   "cov16_diff": -0.9333333333333331,
+   "cov16_ci": [
+    -1.3933333333333335,
+    -0.47316666666666707
+   ],
+   "k16": 16,
+   "cov16_se": 0.2293754389224569
+  },
+  {
+   "pair": "flux-prefgrpo",
+   "backbone": "FLUX.1-dev",
+   "method": "Pref-GRPO (full)",
+   "reward": "UnifiedReward pairwise",
+   "rtype": "preference",
+   "P": 100,
+   "n": 16,
+   "repo": "CodeGoat24/FLUX.1-dev-PrefGRPO@256aa567a04b",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.8525,
+   "acc_C": 0.83625,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": -0.10975648096287623,
+    "debt_ci": [
+     -0.3361056211589716,
+     0.13056258236972162
+    ],
+    "debt_pct": -2.792196884740939,
+    "P": 87,
+    "base_seeds": 16,
+    "ideal": 3.9308288596224643,
+    "tuned": 4.04058534058534
+   },
+   "pass4_S": 0.9288736263736265,
+   "pass4_C": 0.935631868131868,
+   "pass16_diff": -0.020000000000000018,
+   "pass16_ci": [
+    -0.050000000000000044,
+    0.0
+   ],
+   "cov8_S": 3.726481740481741,
+   "cov8_C": 3.5848049728049727,
+   "cov16_S": 5.6,
+   "cov16_C": 5.24,
+   "cov16_diff": 0.35999999999999943,
+   "cov16_ci": [
+    -0.05999999999999963,
+    0.7602499999999995
+   ],
+   "k16": 16,
+   "cov16_se": 0.21433447148246051
+  },
+  {
+   "pair": "flux-srpo",
+   "backbone": "FLUX.1-dev",
+   "method": "SRPO / Direct-Align (full)",
+   "reward": "HPSv2.1 (SRPO)",
+   "rtype": "preference",
+   "P": 100,
+   "n": 16,
+   "repo": "tencent/SRPO@1fb5c8025b3b",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.828125,
+   "acc_C": 0.83625,
+   "pass_loss_k": 4,
+   "collapse_k": 2,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.15046256806910344,
+    "debt_ci": [
+     -0.1077448363773538,
+     0.39031099880472664
+    ],
+    "debt_pct": 3.8811296497005876,
+    "P": 87,
+    "base_seeds": 16,
+    "ideal": 3.876772528861822,
+    "tuned": 3.7263099607927193
+   },
+   "pass4_S": 0.9146043956043955,
+   "pass4_C": 0.935631868131868,
+   "pass16_diff": -0.030000000000000027,
+   "pass16_ci": [
+    -0.06999999999999995,
+    0.0
+   ],
+   "cov8_S": 3.3498896658896653,
+   "cov8_C": 3.5848049728049727,
+   "cov16_S": 4.88,
+   "cov16_C": 5.24,
+   "cov16_diff": -0.3600000000000003,
+   "cov16_ci": [
+    -0.75,
+    0.030250000000000016
+   ],
+   "k16": 16,
+   "cov16_se": 0.19292384406705565
+  },
+  {
+   "pair": "sd35-pick-kl",
+   "backbone": "SD3.5-M",
+   "method": "Flow-GRPO (KL)",
+   "reward": "PickScore",
+   "rtype": "preference",
+   "P": 150,
+   "n": 16,
+   "repo": "jieliu/SD3.5M-FlowGRPO-PickScore@10c56697459b",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.8495833333333334,
+   "acc_C": 0.82125,
+   "pass_loss_k": null,
+   "collapse_k": 5,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.5430052017377414,
+    "debt_ci": [
+     0.21496067012340753,
+     0.8492658469380411
+    ],
+    "debt_pct": 13.25184232870303,
+    "P": 126,
+    "base_seeds": 16,
+    "ideal": 4.097582722981929,
+    "tuned": 3.554577521244189
+   },
+   "pass4_S": 0.9175347985347984,
+   "pass4_C": 0.9126043956043955,
+   "pass16_diff": -0.013333333333333308,
+   "pass16_ci": [
+    -0.046666666666666634,
+    0.013499999999999932
+   ],
+   "cov8_S": 3.1542719502719505,
+   "cov8_C": 3.5907764827764823,
+   "cov16_S": 4.366666666666666,
+   "cov16_C": 5.3933333333333335,
+   "cov16_diff": -1.0266666666666673,
+   "cov16_ci": [
+    -1.486833333333333,
+    -0.5533333333333337
+   ],
+   "k16": 16,
+   "cov16_se": 0.2435830325790922
+  },
+  {
+   "pair": "sd35-pick-nokl",
+   "backbone": "SD3.5-M",
+   "method": "Flow-GRPO (no KL)",
+   "reward": "PickScore",
+   "rtype": "preference",
+   "P": 150,
+   "n": 16,
+   "repo": "jieliu/SD3.5M-FlowGRPO-PickScore-without-KL@e8866884a438",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.8383333333333334,
+   "acc_C": 0.82125,
+   "pass_loss_k": null,
+   "collapse_k": 2,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.8243971422629681,
+    "debt_ci": [
+     0.5325392697887443,
+     1.1386479527235982
+    ],
+    "debt_pct": 20.485245321521017,
+    "P": 126,
+    "base_seeds": 16,
+    "ideal": 4.024345958878452,
+    "tuned": 3.1999488166154837
+   },
+   "pass4_S": 0.9242600732600732,
+   "pass4_C": 0.9126043956043955,
+   "pass16_diff": -0.013333333333333308,
+   "pass16_ci": [
+    -0.046666666666666634,
+    0.020000000000000018
+   ],
+   "cov8_S": 2.8943496503496515,
+   "cov8_C": 3.5907764827764823,
+   "cov16_S": 3.993333333333333,
+   "cov16_C": 5.3933333333333335,
+   "cov16_diff": -1.4000000000000004,
+   "cov16_ci": [
+    -1.8666666666666667,
+    -0.9066666666666672
+   ],
+   "k16": 16,
+   "cov16_se": 0.24653568508797985
+  },
+  {
+   "pair": "sdxl-dpo",
+   "backbone": "SDXL",
+   "method": "Diffusion-DPO (full)",
+   "reward": "Pick-a-Pic pairs",
+   "rtype": "preference",
+   "P": 150,
+   "n": 16,
+   "repo": "mhdang/dpo-sdxl-text2image-v1@7dfa0df6c53e",
+   "secondary": false,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.80375,
+   "acc_C": 0.7608333333333334,
+   "pass_loss_k": null,
+   "collapse_k": 4,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.7864083926875054,
+    "debt_ci": [
+     0.5721718772775389,
+     0.9851052691409745
+    ],
+    "debt_pct": 15.296805923660093,
+    "P": 116,
+    "base_seeds": 16,
+    "ideal": 5.140997386069602,
+    "tuned": 4.354588993382097
+   },
+   "pass4_S": 0.9084652014652018,
+   "pass4_C": 0.8855311355311359,
+   "pass16_diff": 0.020000000000000018,
+   "pass16_ci": [
+    -0.00666666666666671,
+    0.053333333333333344
+   ],
+   "cov8_S": 3.771821807821809,
+   "cov8_C": 4.212163688163689,
+   "cov16_S": 5.72,
+   "cov16_C": 6.826666666666667,
+   "cov16_diff": -1.1066666666666674,
+   "cov16_ci": [
+    -1.4799999999999995,
+    -0.7133333333333338
+   ],
+   "k16": 16,
+   "cov16_se": 0.19678677284639998
+  },
+  {
+   "pair": "flux-geneval-300",
+   "backbone": "FLUX.1-dev",
+   "method": "Flow-GRPO",
+   "reward": "GenEval",
+   "rtype": "compositional",
+   "P": 300,
+   "n": 16,
+   "repo": "shi-labs/FLUX.1-dev-ind-expert-GenEval@4a2c2002ccd9",
+   "secondary": true,
+   "verifier": "GenEval detector",
+   "modes": "layout x colour",
+   "trained_on_verifier": true,
+   "acc_S": 0.8789583333333333,
+   "acc_C": 0.616875,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 0.6749656659086918,
+    "debt_ci": [
+     0.5177157846098235,
+     0.8424127523774848
+    ],
+    "debt_pct": 15.52025211795581,
+    "P": 193,
+    "base_seeds": 16,
+    "ideal": 4.348934932105937,
+    "tuned": 3.6739692661972456
+   },
+   "pass4_S": 0.9555970695970696,
+   "pass4_C": 0.7821355311355312,
+   "pass16_diff": 0.1233333333333333,
+   "pass16_ci": [
+    0.08333333333333337,
+    0.16333333333333333
+   ],
+   "cov8_S": 3.4980934990934958,
+   "cov8_C": 2.881081844081841,
+   "cov16_S": 5.1866666666666665,
+   "cov16_C": 4.5633333333333335,
+   "cov16_diff": 0.6233333333333331,
+   "cov16_ci": [
+    0.25316666666666715,
+    1.016833333333333
+   ],
+   "k16": 16,
+   "cov16_se": 0.19453132896543984
+  },
+  {
+   "pair": "sd35-nft-div",
+   "backbone": "SD3.5-M",
+   "method": "DiffusionNFT",
+   "reward": "multi-reward",
+   "rtype": "multi",
+   "P": 150,
+   "n": 16,
+   "repo": "worstcoder/SD3.5M-DiffusionNFT-MultiReward@9cd74949913a",
+   "secondary": true,
+   "verifier": "Soft-TIFA (Qwen3-VL)",
+   "modes": "VLM attributes",
+   "trained_on_verifier": false,
+   "acc_S": 0.83375,
+   "acc_C": 0.82125,
+   "pass_loss_k": null,
+   "collapse_k": 2,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 1.0155607884614788,
+    "debt_ci": [
+     0.7044637941095598,
+     1.3376034954903113
+    ],
+    "debt_pct": 25.415645446417507,
+    "P": 126,
+    "base_seeds": 16,
+    "ideal": 3.9958095520435757,
+    "tuned": 2.980248763582097
+   },
+   "pass4_S": 0.9023699633699632,
+   "pass4_C": 0.9126043956043955,
+   "pass16_diff": -0.026666666666666616,
+   "pass16_ci": [
+    -0.06666666666666665,
+    0.006666666666666599
+   ],
+   "cov8_S": 2.7069981869981876,
+   "cov8_C": 3.5907764827764823,
+   "cov16_S": 3.5866666666666664,
+   "cov16_C": 5.3933333333333335,
+   "cov16_diff": -1.806666666666667,
+   "cov16_ci": [
+    -2.306666666666666,
+    -1.3066666666666662
+   ],
+   "k16": 16,
+   "cov16_se": 0.2548114152588834
+  },
+  {
+   "pair": "sd35-nft-geneval",
+   "backbone": "SD3.5-M",
+   "method": "DiffusionNFT",
+   "reward": "multi-reward",
+   "rtype": "multi",
+   "P": 150,
+   "n": 16,
+   "repo": "worstcoder/SD3.5M-DiffusionNFT-MultiReward@9cd74949913a",
+   "secondary": true,
+   "verifier": "GenEval detector",
+   "modes": "layout x colour",
+   "trained_on_verifier": true,
+   "acc_S": 0.9225,
+   "acc_C": 0.6316666666666667,
+   "pass_loss_k": null,
+   "collapse_k": null,
+   "alt_heldout_collapse_k": null,
+   "alt_heldout_pass_loss_k": null,
+   "alt_available": false,
+   "debt8": {
+    "debt": 1.4747019144614224,
+    "debt_ci": [
+     1.2418046971235397,
+     1.6841329426489393
+    ],
+    "debt_pct": 30.229677528827363,
+    "P": 124,
+    "base_seeds": 64,
+    "ideal": 4.878324993890954,
+    "tuned": 3.4036230794295315
+   },
+   "pass4_S": 0.965809523809524,
+   "pass4_C": 0.8096007326007326,
+   "pass16_diff": 0.08666666666666667,
+   "pass16_ci": [
+    0.039999999999999925,
+    0.1399999999999999
+   ],
+   "cov8_S": 3.3437466977466967,
+   "cov8_C": 3.253134421134421,
+   "cov16_S": 4.8933333333333335,
+   "cov16_C": 5.44,
+   "cov16_diff": -0.5466666666666669,
+   "cov16_ci": [
+    -1.1468333333333331,
+    0.10683333333333385
+   ],
+   "k16": 16,
+   "cov16_se": 0.3297469635846958
+  }
+ ]
+}
